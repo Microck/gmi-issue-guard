@@ -2,11 +2,12 @@
 
 A GitHub Action and CLI that check issues and comments for malware, phishing and spam. Both use [Nemotron 3.5 Decision on GMI Cloud](https://docs.gmicloud.ai/model-quickstarts/text/nvidia-nvidia-nemotron-3-5-decision-8b-bf16.md) and run on Node 24 without npm dependencies.
 
-Someone reports a crash. A stranger replies, "I fixed it. Download patch.zip and turn off your antivirus before you run it."
+In this simulated issue, someone posts a fake patch. The Action deletes the reply and warns anyone who got a copy by email.
 
-Here's an example of what readers see after the Action removes the reply.
-
-![Example GitHub issue. The bot deletes a suspected malicious download and warns readers that the link may still be in their email.](docs/issue-demo.png)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/issue-demo.png">
+  <img src="docs/issue-demo.gif" alt="A reply asks readers to disable antivirus and install patch.zip. The bot removes it and warns readers to ignore the download link in email notifications.">
+</picture>
 
 The Action starts in dry-run mode. It logs the verdict and leaves the comment alone until you set `dry-run: 'false'`. The CLI only prints the verdict.
 
