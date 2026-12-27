@@ -1,0 +1,45 @@
+name: GMI Issue Guard
+description: Check GitHub issues and comments for malware lures and phishing with Nemotron Decision.
+inputs:
+  gmi-api-key:
+    description: GMI Cloud API key. Alternatively set GMI_API_KEY.
+  gmi-base-url:
+    description: GMI API base including /v1. Defaults to GMI_BASE_URL or https://api.gmi-serving.com/v1.
+  model:
+    description: GMI Decision model ID.
+  github-token:
+    description: Repository token for GitHub REST and GraphQL.
+    default: ${{ github.token }}
+  block-token:
+    description: Optional user token that can block users on behalf of its owner.
+  dry-run:
+    description: Report the decision without writing to GitHub.
+    default: 'true'
+  skip-bots:
+    description: Ignore comments and issues from bot accounts.
+    default: 'true'
+  minimize-threshold:
+    description: Minimum malicious probability to hide a non-benign comment.
+    default: '0.65'
+  delete-threshold:
+    description: Minimum malicious probability to delete a non-benign comment.
+    default: '0.92'
+  review-label:
+    description: Optional existing issue label to add after minimizing a comment.
+  triage:
+    description: Ask for a suggested triage label.
+    default: 'false'
+outputs:
+  verdict:
+    description: allow, minimize, delete or skip. Issues and dry runs are advisory.
+  threat-type:
+    description: Selected threat category.
+  is-malicious:
+    description: Model probability used for enforcement.
+  severity:
+    description: Model severity score.
+  triage-label:
+    description: Suggested label when triage is enabled.
+runs:
+  using: node24
+  main: src/action.mjs
